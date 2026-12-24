@@ -537,7 +537,9 @@ p {
   justify-content: space-between;
   width: 25px;
   min-width: 25px;
-  height: 18px;
+  height: 25px;
+  min-height: 25px;
+  padding: 2px 0;
   display: flex;
 }
 
@@ -2711,7 +2713,10 @@ a.contact-row-val:hover {
     --gap-common: 15px;
   }
 
-  .section.hero,
+  .section.hero {
+    min-height: auto;
+    padding-bottom: 40px;
+  }
   .section.project-detail-hero,
   .section.service-hero {
     padding-bottom: 40px;
@@ -2734,7 +2739,7 @@ a.contact-row-val:hover {
     display: block;
   }
 
-  .hero-wrapper { gap: 180px; }
+  .hero-wrapper { flex: none; gap: 150px; }
   .hero-bottom { flex-direction: column; align-items: flex-start; }
 
   .about-grid { grid-template-columns: 1fr; }
@@ -2974,17 +2979,25 @@ a.contact-row-val:hover {
     --gap-11x: 30px;
   }
 
-  .navbar { padding-top: 10px; }
+  .navbar { padding-top: 12px; }
   .brand-lockup-img { height: 28px; }
-  .nav-menu-wrap.tab { transform: scale(0.85); transform-origin: right center; }
+  .nav-menu-wrap.tab {
+    padding: 10px 20px;
+    gap: 24px;
+    transform: scale(0.84);
+    transform-origin: right center;
+  }
 
+  .section.hero { padding-top: 104px; padding-bottom: 36px; }
   .section.service-hero { min-height: 62vh; }
   .section.process { padding-top: 40px; padding-bottom: 40px; }
 
-  .hero-wrapper { gap: 110px; }
+  .hero-wrapper { gap: 76px; }
+  .hero-title.v1 { font-size: 9.1vw; }
+  .hero-para-block { gap: 22px; }
   .button-wrapper { flex-direction: column; align-items: flex-start; }
-  .hero-product-img { width: 128px; min-width: 128px; height: 176px; }
-  .hero-product-content { gap: 24px; }
+  .hero-product-img { width: 132px; min-width: 132px; height: 156px; }
+  .hero-product-content { gap: 20px; }
 
   .project-hero-img-wrap { height: 40vh; }
   .project-hero-bottom-content { padding-top: 40px; padding-bottom: 40px; }
