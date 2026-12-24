@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detail Proyek | Lestari Interior Batam</title>
+  <meta name="description" content="Detail hasil pemasangan gorden custom dan blinds oleh Lestari Interior Batam." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/invaro.css" />
+</head>
+<body data-page="projects">
+  <div id="site-navbar" data-variant="no-bg"></div>
+
+  <main class="main">
+    <section class="section project-detail-hero">
+      <div class="container" style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px">
+        <div id="pd-tag"></div>
+        <h1 class="hero-title v2" id="pd-title" data-split>Detail Proyek</h1>
+      </div>
+    </section>
+
+    <section class="section project-detail">
+      <div class="container">
+        <div class="project-detail-flex">
+          <aside class="project-specs-box" id="pd-specs"></aside>
+          <div>
+            <!-- Full uncropped photo display so floor-to-ceiling curtains are 100% utuh -->
+            <div class="detail-full-photo img-wrap shutter" id="pd-banner"></div>
+            <div class="detail-prose" id="pd-prose"></div>
+            <div class="detail-gallery-2col" id="pd-gallery"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    window.initPage = function () {
+      const DATA = window.LESTARI_DATA;
+      const id = new URLSearchParams(window.location.search).get("id");
+      const p = DATA.projects.find((item) => item.id === id) || DATA.projects[0];
+
+      document.title = `${p.title} | Lestari Interior Batam`;
+      document.getElementById("pd-tag").innerHTML = window.buildTag("Detail Proyek");
+      document.getElementById("pd-title").textContent = p.title;
+
+      const waHref = `${DATA.brand.whatsappUrl}?text=${encodeURIComponent(
+        `Halo Lestari Interior Batam, saya tertarik dengan model seperti "${p.title}" dan ingin menjadwalkan survei gratis.`
+      )}`;
+
+      document.getElementById("pd-specs").innerHTML = `
+        <div class="spec-line"><span class="body-text-m">Kategori</span><span class="body-text-m black">${p.category}</span></div>
+        <div class="spec-line"><span class="body-text-m">Lokasi</span><span class="body-text-m black">${p.location}</span></div>
+        <div class="spec-line"><span class="body-text-m">Material</span><span class="body-text-m black" style="text-align:right">${p.material}</span></div>
+        <div class="spec-line"><span class="body-text-m">Finishing</span><span class="body-text-m black" style="text-align:right">${p.finishing}</span></div>
+        ${window.buildButton("Konsultasi WA", waHref, "primary", true)}
+      `;
+
+      document.getElementById("pd-banner").innerHTML = `<img src="${p.img}" alt="${p.title}" />`;
+      document.getElementById("pd-prose").innerHTML = `
+        <h2 class="h5 v2">${p.subtitle}</h2>
+        <p class="body-text-l">${p.overview}</p>
+      `;
+      document.getElementById("pd-gallery").innerHTML = p.gallery
+        .map((src) => `<div class="img-wrap shutter"><img src="${src}" alt="${p.title}" /></div>`)
+        .join("");
+    };
+  </script>
+</body>
+</html>

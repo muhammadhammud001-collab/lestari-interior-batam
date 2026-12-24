@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artikel | Lestari Interior Batam</title>
+  <meta name="description" content="Artikel dan panduan gorden custom, metode uap, serta blinds dari Lestari Interior Batam." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/invaro.css" />
+</head>
+<body data-page="blogs">
+  <div id="site-navbar" data-variant="no-bg"></div>
+
+  <main class="main">
+    <section class="section project-detail-hero">
+      <div class="container" style="max-width: 960px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px">
+        <div id="bd-tag"></div>
+        <h1 class="h2 v2" id="bd-title" data-split>Artikel Interior</h1>
+        <div class="blog-date-wrap" id="bd-meta"></div>
+      </div>
+    </section>
+
+    <section class="section blog-detail">
+      <div class="container" style="max-width: 920px">
+        <div class="detail-full-photo img-wrap shutter" id="bd-banner"></div>
+        <div class="detail-prose" id="bd-prose"></div>
+        <div class="detail-gallery-2col" id="bd-gallery"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    window.initPage = function () {
+      const DATA = window.LESTARI_DATA;
+      const id = new URLSearchParams(window.location.search).get("id");
+      const b = DATA.blogs.find((item) => item.id === id) || DATA.blogs[0];
+
+      document.title = `${b.title} | Lestari Interior Batam`;
+      document.getElementById("bd-tag").innerHTML = window.buildTag(b.date);
+      document.getElementById("bd-title").textContent = b.title;
+      document.getElementById("bd-meta").innerHTML = `
+        <span class="body-text-s black">${b.author}</span>
+        <span class="blog-gap"></span>
+        <span class="body-text-s">${b.date}</span>
+      `;
+      document.getElementById("bd-banner").innerHTML = `<img src="${b.img}" alt="${b.title}" />`;
+      document.getElementById("bd-prose").innerHTML = b.paragraphs
+        .map((p) => `<p class="body-text-l">${p}</p>`)
+        .join("");
+      document.getElementById("bd-gallery").innerHTML = b.gallery
+        .map((src) => `<div class="img-wrap shutter"><img src="${src}" alt="${b.title}" /></div>`)
+        .join("");
+    };
+  </script>
+</body>
+</html>

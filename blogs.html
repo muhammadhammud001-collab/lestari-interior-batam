@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artikel &amp; Inspirasi | Lestari Interior Batam</title>
+  <meta
+    name="description"
+    content="Artikel dan panduan memilih gorden blackout, metode uap, vertical &amp; horizontal blinds, serta wallpaper dinding untuk rumah dan kantor di Kota Batam."
+  />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/invaro.css" />
+</head>
+<body data-page="blogs">
+  <div id="site-navbar" data-variant="base"></div>
+
+  <main class="main">
+    <!-- SECTION 1: BLOGS HERO (100% Verbatim Invaro /blogs — H1 left + Minimal White Box right) -->
+    <section class="section service-hero">
+      <img
+        src="assets/images/generated/wide-drapery-showcase.jpg"
+        alt="Inspirasi Gorden Custom Lestari Interior Batam"
+        class="hero-bg"
+      />
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="blog-hero-content">
+          <div>
+            <h1 class="h1 white" data-split>INSPIRASI - INTERIOR</h1>
+          </div>
+
+          <form class="blog-form-block" id="blog-wa-form" data-reveal>
+            <label class="blog-form-label" for="blog-wa-input">Konsultasi Katalog via WhatsApp</label>
+            <div class="blog-field-wrap">
+              <input
+                id="blog-wa-input"
+                type="text"
+                class="blog-field-input"
+                placeholder="Tanyakan bahan / jadwal survei..."
+                required
+              />
+              <button type="submit" class="blog-newsletter-button" aria-label="Kirim ke WhatsApp" id="blog-wa-arrow"></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ALL BLOGS (Verbatim 3-Col #f5f2e1 Cards) -->
+    <section class="section all-blog">
+      <div class="container">
+        <div class="blog-list" id="blogs-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    window.initPage = function () {
+      const DATA = window.LESTARI_DATA;
+      document.getElementById("blog-wa-arrow").innerHTML = window.ARROW_RIGHT_SVG;
+
+      document.getElementById("blogs-list").innerHTML = DATA.blogs
+        .map(
+          (b) => `
+          <a href="blog-detail.html?id=${b.id}" class="blog-card">
+            <div class="img-wrap shutter">
+              <img src="${b.img}" alt="${b.title}" class="blog-card-img" />
+            </div>
+            <div class="blog-card-content">
+              <div>
+                <div class="blog-date-wrap">
+                  <span class="body-text-s black">${b.author}</span>
+                  <span class="blog-gap"></span>
+                  <span class="body-text-s">${b.date}</span>
+                </div>
+                <div class="blog-name-wrap">
+                  <h2 class="h6 v2">${b.title}</h2>
+                </div>
+              </div>
+              <span style="width:28px;height:28px;display:inline-flex">${window.ARROW_RIGHT_SVG}</span>
+            </div>
+          </a>
+        `
+        )
+        .join("");
+
+      const form = document.getElementById("blog-wa-form");
+      const input = document.getElementById("blog-wa-input");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const q = input.value.trim();
+        if (!q) return;
+        const msg = encodeURIComponent(`Halo Lestari Interior Batam, saya ingin bertanya: ${q}`);
+        window.open(`${DATA.brand.whatsappUrl}?text=${msg}`, "_blank", "noopener,noreferrer");
+        input.value = "";
+      });
+    };
+  </script>
+</body>
+</html>

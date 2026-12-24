@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Layanan Kami | Lestari Interior Batam — Gorden Custom, Blinds &amp; Wallpaper</title>
+  <meta
+    name="description"
+    content="Katalog layanan Lestari Interior Batam: Gorden Blackout Custom metode uap, model Gelombang/Minimalis/Spanyol, Vertical &amp; Horizontal Blinds, Wallpaper, dan Gratis Survei Se-Batam."
+  />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/invaro.css" />
+</head>
+<body data-page="services">
+  <div id="site-navbar" data-variant="base"></div>
+
+  <main class="main">
+    <!-- SECTION 1: SERVICE HERO (Verbatim Invaro /services) -->
+    <section class="section service-hero">
+      <img
+        src="assets/images/generated/hero-curtains-wide.jpg"
+        alt="Layanan Gorden Custom Lestari Interior Batam"
+        class="hero-bg"
+      />
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="service-hero-content">
+          <div id="services-tag" style="margin-bottom: 12px"></div>
+          <h1 class="h1 white" data-split>DIBUAT UNTUK - NYAMAN</h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ALL SERVICES (Verbatim 50/50 #f5f2e1 Split Cards) -->
+    <section class="section all-service">
+      <div class="container">
+        <div class="service-list v1" id="all-services-list"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: BENEFITS -->
+    <section class="section benefit" id="services-benefits"></section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    window.initPage = function () {
+      const DATA = window.LESTARI_DATA;
+      document.getElementById("services-tag").innerHTML = window.buildTag("Layanan Kami", true);
+
+      document.getElementById("all-services-list").innerHTML = DATA.services
+        .map((s) => {
+          const waHref = `${DATA.brand.whatsappUrl}?text=${encodeURIComponent(s.waText)}`;
+          return `
+            <article class="sercice-card" id="${s.id}" data-reveal>
+              <div class="img-wrap shutter">
+                <img src="${s.img}" alt="${s.title}" class="sercice-img" />
+              </div>
+              <div class="sercive-content-wrap">
+                <div class="service-top">
+                  <span class="body-text-l black service-number">${s.num}</span>
+                  <div class="service-main-content">
+                    <h2 class="h4 v2">${s.title}</h2>
+                    <p class="body-text-m">${s.fullDesc}</p>
+                  </div>
+                </div>
+                <div class="service-bottom">
+                  <div class="category-wrapper">
+                    ${s.tags.map((t) => `<span class="category-wrap"><span class="body-text-m category">${t}</span></span>`).join("")}
+                  </div>
+                  ${window.buildButton("Konsultasi WA", waHref, "secondary", true)}
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      window.renderBenefits("services-benefits");
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyek Kami | Lestari Interior Batam — Galeri Pemasangan Gorden &amp; Blinds</title>
+  <meta
+    name="description"
+    content="Galeri proyek pemasangan gorden blackout metode uap, blinds void, model Spanyol, vitrase tinggi, dan wallpaper dinding oleh Lestari Interior di Kota Batam."
+  />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/invaro.css" />
+</head>
+<body data-page="projects">
+  <div id="site-navbar" data-variant="light"></div>
+
+  <main class="main">
+    <!-- SECTION 1: PROJECT HERO (Verbatim Invaro /projects) -->
+    <section class="section project-hero">
+      <div class="project-hero-img-wrap img-wrap shutter">
+        <img
+          src="assets/images/generated/wide-drapery-showcase.jpg"
+          alt="Galeri Proyek Gorden Custom Lestari Interior Batam"
+        />
+      </div>
+
+      <div class="container">
+        <div class="project-hero-bottom-content">
+          <div class="project-hero-content-wrap">
+            <div class="project-hero-title-wrap">
+              <h1 class="h1" data-split>RUANG YANG KAMI - SENTUH</h1>
+            </div>
+            <a
+              href="https://wa.me/6285793739896?text=Halo%20Lestari%20Interior%20Batam%2C%20saya%20ingin%20menjadwalkan%20survei%20gratis."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="button"
+            >
+              <span class="button-dot"></span>
+              <span class="button-text">Survei Gratis</span>
+              <span class="button-overlay"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ALL PROJECTS (Verbatim Centered Tag + 2-Col Tall Cards + Pagination) -->
+    <section class="section all-project" id="all-projects-sec">
+      <div class="container">
+        <div class="tag-wrap-middle" id="projects-mid-tag"></div>
+
+        <div class="project-list" id="projects-list"></div>
+
+        <div class="pagination">
+          <button type="button" class="paginate-button" id="proj-prev" style="display: none">Sebelumnya</button>
+          <button type="button" class="paginate-button" id="proj-next">Berikutnya</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTE: Client Review / Testimonial section omitted cleanly as unconfirmed per user instruction -->
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    window.initPage = function () {
+      const DATA = window.LESTARI_DATA;
+      document.getElementById("projects-mid-tag").innerHTML = window.buildTag("Galeri Proyek");
+
+      const listEl = document.getElementById("projects-list");
+      const prevBtn = document.getElementById("proj-prev");
+      const nextBtn = document.getElementById("proj-next");
+      const secEl = document.getElementById("all-projects-sec");
+
+      let page = 1;
+      const perPage = 6;
+      const totalPages = Math.ceil(DATA.projects.length / perPage);
+
+      function render() {
+        const start = (page - 1) * perPage;
+        const items = DATA.projects.slice(start, start + perPage);
+
+        listEl.innerHTML = items
+          .map(
+            (p) => `
+            <a href="project-detail.html?id=${p.id}" class="project-card">
+              <div class="project-img-wrap img-wrap shutter">
+                <img src="${p.img}" alt="${p.title}" class="project-img" />
+                ${window.buildHoverBelt("Lihat detail")}
+              </div>
+              <div class="project-card-content">
+                <h2 class="h5 v2">${p.title}</h2>
+                <div class="project-content">
+                  <p class="body-text-m">${p.subtitle}</p>
+                  <p class="body-text-m">${p.year}</p>
+                </div>
+              </div>
+            </a>
+          `
+          )
+          .join("");
+
+        prevBtn.style.display = page > 1 ? "inline-block" : "none";
+        nextBtn.style.display = page < totalPages ? "inline-block" : "none";
+        window.refreshMotion();
+      }
+
+      prevBtn.addEventListener("click", () => {
+        if (page > 1) {
+          page--;
+          render();
+          secEl.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+
+      nextBtn.addEventListener("click", () => {
+        if (page < totalPages) {
+          page++;
+          render();
+          secEl.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+
+      render();
+    };
+  </script>
+</body>
+</html>
