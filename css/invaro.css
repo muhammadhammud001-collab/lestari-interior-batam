@@ -597,6 +597,8 @@ p {
 @media screen and (max-height: 820px) and (min-width: 992px) {
   .mega-menu {
     padding: 72px 60px 48px;
+  }
+  .mega-menu .nav-menu-list {
     gap: 28px;
   }
 }
@@ -622,7 +624,7 @@ p {
 }
 
 .nav-menu-list {
-  gap: inherit;
+  gap: var(--gap-11x);
   flex-direction: column;
   justify-content: flex-start;
   align-items: flex-start;
@@ -715,21 +717,18 @@ p {
   align-items: flex-start;
   margin-left: auto;
   margin-right: auto;
-  padding: 60px;
+  padding: 0 60px;
   display: flex;
   overflow: clip;
   max-height: 0;
   opacity: 0;
-  padding-top: 0;
-  padding-bottom: 0;
   transition: max-height 0.45s var(--ease-smooth), opacity 0.3s ease, padding 0.45s var(--ease-smooth);
 }
 
 .mobile-nav-overlay.is-open .nav-menu-block {
-  max-height: 680px;
+  max-height: 820px;
   opacity: 1;
-  padding-top: 60px;
-  padding-bottom: 60px;
+  padding: 60px;
 }
 
 /* ==========================================================================
@@ -2343,6 +2342,11 @@ p {
   align-items: start;
 }
 
+.contact-wrapper > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .contact-photo-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2363,9 +2367,40 @@ p {
 .contact-row {
   display: flex;
   justify-content: space-between;
-  gap: 20px;
-  padding: 16px 0;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 18px 0;
   border-bottom: 1px solid var(--border-500);
+}
+
+.contact-row-label {
+  font-size: var(--fs-body-m);
+  color: var(--para-color);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.contact-row-val {
+  font-size: var(--fs-body-m);
+  line-height: 155%;
+  color: var(--black);
+  text-align: right;
+  max-width: 380px;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.contact-socials {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.contact-row-val a:hover,
+a.contact-row-val:hover {
+  color: var(--primary-color);
+  text-decoration: underline;
 }
 
 .contact-form {
@@ -2729,15 +2764,27 @@ p {
   .benefit-wrapper { display: none; }
   .benefit-card-wrap { display: block; }
 
-  /* Why Choose Us stacks cleanly */
+  /* Why Choose Us stacks cleanly without 720px blank gap */
   .choose-grid-01,
   .choose-grid-02 { display: block; }
   .choose-wrap-bottom { grid-template-columns: 1fr; }
   .choose-left-grid,
   .choose-right { display: block; }
   .empty-card { display: none; }
-  .empty-card.show { display: block; height: auto; padding: 36px 24px; }
-  .choose-img._02 { min-height: 0; height: 460px; }
+  .empty-card.show,
+  .empty-card._07.show {
+    display: block;
+    height: auto;
+    min-height: 0;
+    border-right-width: 0;
+    border-bottom: 1px solid var(--border-200);
+    padding: 36px 24px;
+  }
+  .choose-img._02 {
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 3 / 4;
+  }
 
   .work { height: 800px; }
   .button-state { width: 80px; height: 80px; }
@@ -2848,6 +2895,40 @@ p {
   .story-img { height: 260px; }
   .story-card-block { grid-template-columns: 1fr; }
 
+  /* Contact mobile: clean stacked label over left-aligned value */
+  .contact-photo-grid {
+    gap: 12px;
+    margin: 24px 0;
+  }
+  .contact-photo-grid img {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+  .contact-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 16px 0;
+  }
+  .contact-row-label {
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--para-color);
+  }
+  .contact-row-val {
+    text-align: left;
+    max-width: none;
+    width: 100%;
+    font-size: 16px;
+    line-height: 155%;
+  }
+  .contact-socials {
+    align-items: flex-start;
+    gap: 6px;
+  }
+
   .faq-item { padding: 20px 10px; }
   .faq-title-wrap {
     display: flex;
@@ -2896,9 +2977,6 @@ p {
   .navbar { padding-top: 10px; }
   .brand-lockup-img { height: 28px; }
   .nav-menu-wrap.tab { transform: scale(0.85); transform-origin: right center; }
-  .mobile-nav-overlay.is-open .nav-menu-block {
-    padding: 40px 28px;
-  }
 
   .section.service-hero { min-height: 62vh; }
   .section.process { padding-top: 40px; padding-bottom: 40px; }
