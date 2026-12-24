@@ -1,5 +1,5 @@
 /* ==========================================================================
-   LESTARI INTERIOR BATAM — VERBATIM INVARO UI & 60FPS MOTION ENGINE
+   LESTARI INTERIORS BATAM — VERBATIM INVARO UI & 60FPS MOTION ENGINE
    - Desktop Header: Exact 50% right .mega-menu, NO backdrop dimming, flush 60x60 X,
      15px solid white dots, rolling letters, bottom-right 340x340 starburst.
    - Mobile Header: Exact .nav-menu-block dropdown below navbar (no X, no watermark).
@@ -127,10 +127,10 @@
       <header class="${navClass}">
         <div class="container">
           <div class="nav-flex">
-            <a href="index.html" class="brand" aria-label="Lestari Interior Beranda">
+            <a href="index.html" class="brand" aria-label="Lestari Interiors Beranda">
               <img
                 src="assets/images/logo-lockup.png"
-                alt="Lestari Interior — Rekomendasi Gorden & Blinds"
+                alt="Lestari Interiors — Rekomendasi Gorden & Blinds"
                 class="brand-lockup-img"
               />
             </a>
@@ -252,7 +252,7 @@
         <div class="footer-img-wrap">
           <img
             src="assets/images/generated/footer-interior-wide.jpg"
-            alt="Interior Gorden Custom Lestari Interior Batam"
+            alt="Interior Gorden Custom Lestari Interiors Batam"
             class="footer-img"
             data-parallax-img
           />
@@ -261,10 +261,10 @@
         <div class="container">
           <div class="footer-top">
             <div class="footer-left">
-              <a href="index.html" class="footer-brand-wrap" aria-label="Lestari Interior">
+              <a href="index.html" class="footer-brand-wrap" aria-label="Lestari Interiors">
                 <img
                   src="assets/images/logo-lockup.png"
-                  alt="Lestari Interior — Rekomendasi Gorden & Blinds"
+                  alt="Lestari Interiors — Rekomendasi Gorden & Blinds"
                 />
               </a>
               <p class="footer-para">
@@ -319,7 +319,7 @@
                   <a href="${DATA.brand.mapsUrl}" target="_blank" rel="noopener noreferrer" class="footer-link">Ps. Mega Legenda A3/7</a>
                   <a href="${DATA.brand.instagram}" target="_blank" rel="noopener noreferrer" class="footer-link">Instagram</a>
                   <a href="${DATA.brand.tiktok}" target="_blank" rel="noopener noreferrer" class="footer-link">TikTok</a>
-                  <span class="body-text-s grey">Buka 24 Jam (WA)</span>
+                  <a href="${DATA.brand.whatsappSurveyUrl}" target="_blank" rel="noopener noreferrer" class="footer-link">Chat WhatsApp</a>
                 </div>
               </div>
             </div>
@@ -342,12 +342,12 @@
                 </a>
               </div>
               <p class="body-text-s grey">
-                Copyright © Lestari Interior Batam — Ps. Mega Legenda, Ruko No. 7 Blok A3, Batam Kota
+                Copyright © Lestari Interiors Batam — Ps. Mega Legenda, Ruko No. 7 Blok A3, Batam Kota
               </p>
             </div>
 
             <div class="footer-big-text-wrap">
-              <div class="footer-big-text" data-split>LESTARI - INTERIOR</div>
+              <div class="footer-big-text" data-split>LESTARI - INTERIORS</div>
             </div>
           </div>
         </div>
@@ -361,7 +361,7 @@
       const val = input.value.trim();
       if (!val) return;
       const msg = encodeURIComponent(
-        `Halo Lestari Interior Batam, lokasi saya di ${val} dan ingin menjadwalkan survei gratis ke rumah.`
+        `Halo Lestari Interiors Batam, lokasi saya di ${val} dan ingin menjadwalkan survei gratis ke rumah.`
       );
       window.open(`${DATA.brand.whatsappUrl}?text=${msg}`, "_blank", "noopener,noreferrer");
       input.value = "";
@@ -437,7 +437,7 @@
             <div class="img-wrap shutter">
               <img
                 src="assets/images/real/photo-20261224-090628-dlx1w6.jpg"
-                alt="Gorden blackout taupe Lestari Interior Batam"
+                alt="Gorden blackout taupe Lestari Interiors Batam"
                 class="benefit-img"
               />
             </div>

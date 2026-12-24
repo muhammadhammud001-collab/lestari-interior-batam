@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Detail Proyek | Lestari Interior Batam</title>
-  <meta name="description" content="Detail hasil pemasangan gorden custom dan blinds oleh Lestari Interior Batam." />
+  <title>Detail Proyek | Lestari Interiors Batam</title>
+  <meta name="description" content="Detail hasil pemasangan gorden custom dan blinds oleh Lestari Interiors Batam." />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,12 +50,12 @@
       const id = new URLSearchParams(window.location.search).get("id");
       const p = DATA.projects.find((item) => item.id === id) || DATA.projects[0];
 
-      document.title = `${p.title} | Lestari Interior Batam`;
+      document.title = `${p.title} | Lestari Interiors Batam`;
       document.getElementById("pd-tag").innerHTML = window.buildTag("Detail Proyek");
       document.getElementById("pd-title").textContent = p.title;
 
       const waHref = `${DATA.brand.whatsappUrl}?text=${encodeURIComponent(
-        `Halo Lestari Interior Batam, saya tertarik dengan model seperti "${p.title}" dan ingin menjadwalkan survei gratis.`
+        `Halo Lestari Interiors Batam, saya tertarik dengan model seperti "${p.title}" dan ingin menjadwalkan survei gratis.`
       )}`;
 
       document.getElementById("pd-specs").innerHTML = `

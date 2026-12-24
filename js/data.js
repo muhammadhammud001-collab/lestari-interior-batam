@@ -1,23 +1,23 @@
 /* ==========================================================================
-   LESTARI INTERIOR BATAM — VERIFIED DATA MODULE
-   Nama brand: Lestari Interior (logo resmi: Lestari Interiors — Rekomendasi Gorden & Blinds)
+   LESTARI INTERIORS BATAM — VERIFIED DATA MODULE
+   Nama brand: Lestari Interiors (logo resmi: Lestari Interiors — Rekomendasi Gorden & Blinds)
    Seluruh data mengikuti laporan riset resmi; data yang belum tersedia (harga,
    testimoni, penghargaan, anggota tim) dikosongkan sesuai instruksi.
    ========================================================================== */
 
 window.LESTARI_DATA = {
   brand: {
-    name: "Lestari Interior",
+    name: "Lestari Interiors",
     phoneDisplay: "0857-9373-9896",
     whatsappUrl: "https://wa.me/6285793739896",
     whatsappSurveyUrl:
-      "https://wa.me/6285793739896?text=Halo%20Lestari%20Interior%20Batam%2C%20saya%20ingin%20konsultasi%20dan%20menjadwalkan%20survei%20gratis%20ke%20lokasi%20saya.",
+      "https://wa.me/6285793739896?text=Halo%20Lestari%20Interiors%20Batam%2C%20saya%20ingin%20konsultasi%20dan%20menjadwalkan%20survei%20gratis%20ke%20lokasi%20saya.",
     address:
       "Ps. Mega Legenda, Ruko No. 7 Blok A3, Baloi Permai, Kec. Batam Kota, Kota Batam, Kepulauan Riau 29444",
     addressShort: "Ps. Mega Legenda, Ruko No. 7 Blok A3, Batam Kota",
     mapsUrl: "https://maps.app.goo.gl/eEqRRce2vKd5Gqg96",
     serviceArea: "Free Survey Seluruh Kota Batam",
-    hours: "Senin – Minggu: Buka 24 Jam (Konsultasi WhatsApp)",
+    hours: "Chat WhatsApp",
     instagram: "https://instagram.com/lestari_interiors_batam",
     instagramHandle: "@lestari_interiors_batam",
     tiktok: "https://tiktok.com/@lestari.interiors0",
@@ -38,7 +38,7 @@ window.LESTARI_DATA = {
       tags: ["Hunian", "Blackout", "Custom"],
       img: "assets/images/real/photo-20261224-090628-tt7h4x.jpg",
       waText:
-        "Halo Lestari Interior, saya ingin konsultasi Gorden Blackout Custom & jadwal survei gratis di Batam.",
+        "Halo Lestari Interiors, saya ingin konsultasi Gorden Blackout Custom & jadwal survei gratis di Batam.",
     },
     {
       id: "model-minimalis-spanyol",
@@ -51,7 +51,7 @@ window.LESTARI_DATA = {
       tags: ["Gelombang", "Minimalis", "Spanyol"],
       img: "assets/images/real/photo-20261224-090628-u88d09.jpg",
       waText:
-        "Halo Lestari Interior, saya ingin melihat katalog model Gelombang, Minimalis, dan Spanyol.",
+        "Halo Lestari Interiors, saya ingin melihat katalog model Gelombang, Minimalis, dan Spanyol.",
     },
     {
       id: "vertical-horizontal-blinds",
@@ -64,7 +64,7 @@ window.LESTARI_DATA = {
       tags: ["Kantor", "Komersial", "Custom"],
       img: "assets/images/real/photo-20261224-110117-bb0hgg.jpg",
       waText:
-        "Halo Lestari Interior, saya ingin konsultasi pemasangan Blinds untuk kantor/rumah di Batam.",
+        "Halo Lestari Interiors, saya ingin konsultasi pemasangan Blinds untuk kantor/rumah di Batam.",
     },
     {
       id: "wallpaper-aksesoris",
@@ -77,7 +77,7 @@ window.LESTARI_DATA = {
       tags: ["Wallpaper", "Rel Balok", "Aksesoris"],
       img: "assets/images/real/photo-20261224-090628-l5wgw3.jpg",
       waText:
-        "Halo Lestari Interior, saya ingin konsultasi katalog Wallpaper Dinding & aksesoris gorden.",
+        "Halo Lestari Interiors, saya ingin konsultasi katalog Wallpaper Dinding & aksesoris gorden.",
     },
     {
       id: "survei-ukur-pasang",
@@ -90,7 +90,7 @@ window.LESTARI_DATA = {
       tags: ["Gratis Survei", "Katalog", "Se-Batam"],
       img: "assets/images/generated/fabric-catalog-survey.jpg",
       waText:
-        "Halo Lestari Interior, saya ingin menjadwalkan survei & pengukuran gratis ke lokasi saya di Batam.",
+        "Halo Lestari Interiors, saya ingin menjadwalkan survei & pengukuran gratis ke lokasi saya di Batam.",
     },
   ],
 
@@ -357,7 +357,7 @@ window.LESTARI_DATA = {
     {
       id: "memilih-gorden-blackout-iklim-tropis-batam",
       title: "Memilih Gorden Blackout untuk Hunian Tropis di Batam",
-      author: "Lestari Interior",
+      author: "Lestari Interiors",
       date: "Panduan Bahan",
       img: "assets/images/real/photo-20261224-090628-tt7h4x.jpg",
       gallery: [
@@ -367,13 +367,13 @@ window.LESTARI_DATA = {
       paragraphs: [
         "Paparan sinar matahari yang terik di Kota Batam membuat pemilihan bahan penutup jendela berpengaruh besar terhadap kesejukan ruang tamu maupun kamar tidur.",
         "Kain gorden blackout import dan lokal beranyaman rapat efektif menahan panas dan silau matahari, sekaligus menjaga privasi keluarga sepanjang hari.",
-        "Padukan lapisan utama blackout dengan sheer vitrase putih agar cahaya alami tetap masuk secara lembut di siang hari. Melalui survei gratis Lestari Interior, Anda dapat mencocokkan sampel katalog kain langsung di ruangan rumah Anda.",
+        "Padukan lapisan utama blackout dengan sheer vitrase putih agar cahaya alami tetap masuk secara lembut di siang hari. Melalui survei gratis Lestari Interiors, Anda dapat mencocokkan sampel katalog kain langsung di ruangan rumah Anda.",
       ],
     },
     {
       id: "keunggulan-finishing-metode-uap-gorden",
       title: "Mengapa Finishing Metode Uap Membuat Lipatan Gorden Jatuh Rapi",
-      author: "Lestari Interior",
+      author: "Lestari Interiors",
       date: "Metode Uap",
       img: "assets/images/real/photo-20261224-090628-pau5jb.jpg",
       gallery: [
@@ -388,7 +388,7 @@ window.LESTARI_DATA = {
     {
       id: "gorden-minimalis-gelombang-atau-spanyol",
       title: "Mengenal Model Gelombang, Minimalis, dan Spanyol",
-      author: "Lestari Interior",
+      author: "Lestari Interiors",
       date: "Model Gorden",
       img: "assets/images/real/photo-20261224-090628-u88d09.jpg",
       gallery: [
@@ -397,13 +397,13 @@ window.LESTARI_DATA = {
       ],
       paragraphs: [
         "Model gelombang (ripple fold) dan minimalis menghadirkan garis vertikal bersih untuk hunian modern, sedangkan model Spanyol dengan poni bertingkat memberikan kesan klasik mewah pada ruang tamu.",
-        "Tim Lestari Interior siap merekomendasikan proporsi model yang paling pas saat melakukan pengukuran gratis ke alamat Anda di Batam.",
+        "Tim Lestari Interiors siap merekomendasikan proporsi model yang paling pas saat melakukan pengukuran gratis ke alamat Anda di Batam.",
       ],
     },
     {
       id: "vertical-dan-horizontal-blinds-untuk-kantor",
       title: "Vertical & Horizontal Blinds untuk Kantor dan Ruko di Batam",
-      author: "Lestari Interior",
+      author: "Lestari Interiors",
       date: "Window Blinds",
       img: "assets/images/generated/office-vertical-blinds.jpg",
       gallery: [
@@ -418,7 +418,7 @@ window.LESTARI_DATA = {
     {
       id: "memadukan-gorden-dan-wallpaper-dinding",
       title: "Menyelaraskan Warna Gorden Custom dengan Wallpaper Dinding",
-      author: "Lestari Interior",
+      author: "Lestari Interiors",
       date: "Dekorasi Ruang",
       img: "assets/images/real/photo-20261224-090628-l5wgw3.jpg",
       gallery: [
@@ -433,7 +433,7 @@ window.LESTARI_DATA = {
     {
       id: "manfaat-survei-ukur-gratis-ke-rumah",
       title: "Keuntungan Survei & Pengukuran Gratis Langsung di Lokasi",
-      author: "Lestari Interior",
+      author: "Lestari Interiors",
       date: "Layanan Batam",
       img: "assets/images/generated/fabric-catalog-survey.jpg",
       gallery: [
@@ -442,7 +442,7 @@ window.LESTARI_DATA = {
       ],
       paragraphs: [
         "Mengukur jendela tinggi, pintu ganda, atau area void sendiri berisiko menghasilkan ukuran gorden yang kurang pas saat dipasang.",
-        "Melalui layanan gratis survei se-Kota Batam, tim Lestari Interior membawa katalog bahan ke rumah Anda, mengukur setiap kusen dengan akurat, hingga memasangnya lengkap dengan rel balok dan aksesoris.",
+        "Melalui layanan gratis survei se-Kota Batam, tim Lestari Interiors membawa katalog bahan ke rumah Anda, mengukur setiap kusen dengan akurat, hingga memasangnya lengkap dengan rel balok dan aksesoris.",
       ],
     },
   ],
@@ -451,7 +451,7 @@ window.LESTARI_DATA = {
     {
       num: "(01)",
       q: "Apakah survei dan pengukuran ke rumah benar-benar gratis di seluruh Batam?",
-      a: "Ya. Lestari Interior melayani survei serta pengukuran gratis ke seluruh wilayah Kota Batam dengan membawa buku sampel katalog bahan langsung ke rumah, ruko, atau kantor Anda.",
+      a: "Ya. Lestari Interiors melayani survei serta pengukuran gratis ke seluruh wilayah Kota Batam dengan membawa buku sampel katalog bahan langsung ke rumah, ruko, atau kantor Anda.",
     },
     {
       num: "(02)",
@@ -475,8 +475,8 @@ window.LESTARI_DATA = {
     },
     {
       num: "(06)",
-      q: "Di mana lokasi ruko dan bagaimana cara menghubungi Lestari Interior?",
-      a: "Ruko operasional kami berlokasi di Ps. Mega Legenda, Ruko No. 7 Blok A3, Baloi Permai, Batam Kota. Konsultasi dan penjadwalan survei tersedia 24 jam melalui WhatsApp di 0857-9373-9896.",
+      q: "Di mana lokasi ruko dan bagaimana cara menghubungi Lestari Interiors?",
+      a: "Ruko operasional kami berlokasi di Ps. Mega Legenda, Ruko No. 7 Blok A3, Baloi Permai, Batam Kota. Konsultasi dan penjadwalan survei dapat dilakukan melalui Chat WhatsApp di 0857-9373-9896.",
     },
   ],
 };
