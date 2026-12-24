@@ -2697,7 +2697,8 @@ a.contact-row-val:hover {
   }
 
   .section.hero {
-    min-height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
     padding-bottom: 40px;
   }
   .section.project-detail-hero,
@@ -2722,7 +2723,7 @@ a.contact-row-val:hover {
     display: block;
   }
 
-  .hero-wrapper { flex: none; gap: 150px; }
+  .hero-wrapper { flex: 1; gap: 48px; }
   .hero-bottom { flex-direction: column; align-items: flex-start; }
 
   .about-grid { grid-template-columns: 1fr; }
@@ -2970,11 +2971,16 @@ a.contact-row-val:hover {
     transform-origin: right center;
   }
 
-  .section.hero { padding-top: 104px; padding-bottom: 36px; }
+  .section.hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-top: 100px;
+    padding-bottom: 32px;
+  }
   .section.service-hero { min-height: 62vh; }
   .section.process { padding-top: 40px; padding-bottom: 40px; }
 
-  .hero-wrapper { gap: 76px; }
+  .hero-wrapper { flex: 1; justify-content: space-between; gap: 32px; }
   .hero-title.v1 { font-size: 8.6vw; }
   .hero-para-block { gap: 22px; }
   .button-wrapper { flex-direction: column; align-items: flex-start; }
