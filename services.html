@@ -6,8 +6,9 @@
   <title>Layanan Kami | Lestari Interiors Batam — Gorden Custom, Blinds &amp; Wallpaper</title>
   <meta
     name="description"
-    content="Katalog layanan Lestari Interiors Batam: Gorden Blackout Custom metode uap, model Gelombang/Minimalis/Spanyol, Vertical &amp; Horizontal Blinds, Wallpaper, dan Gratis Survei Se-Batam."
+    content="Layanan Lestari Interiors Batam: Gorden Blackout Custom metode uap, model Gelombang/Minimalis/Spanyol, Vertical &amp; Horizontal Blinds, Wallpaper, dan Gratis Survei Se-Batam."
   />
+  <link rel="canonical" href="https://lestari-interior-batam.pages.dev/services.html" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,6 +27,7 @@
       <img
         src="assets/images/generated/hero-curtains-wide.jpg"
         alt="Layanan Gorden Custom Lestari Interiors Batam"
+        decoding="async"
         class="hero-bg"
       />
       <div class="hero-overlay" aria-hidden="true"></div>
@@ -64,7 +66,7 @@
           return `
             <article class="sercice-card" id="${s.id}" data-reveal>
               <div class="img-wrap shutter">
-                <img src="${s.img}" alt="${s.title}" class="sercice-img" />
+                <img src="${s.img}" alt="${s.title}" loading="lazy" decoding="async" class="sercice-img" />
               </div>
               <div class="sercive-content-wrap">
                 <div class="service-top">

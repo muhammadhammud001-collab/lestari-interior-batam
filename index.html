@@ -8,6 +8,7 @@
     name="description"
     content="Pesan gorden blackout custom, vertical blinds, dan wallpaper di Batam. Gratis survei bawa katalog ke rumah, jahitan rapi metode uap, &amp; gratis pasang. Hubungi 0857-9373-9896."
   />
+  <link rel="canonical" href="https://lestari-interior-batam.pages.dev/" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,35 +22,108 @@
   <div id="site-navbar" data-variant="base"></div>
 
   <main class="main">
-    <!-- SECTION 1: HERO (100% Verbatim Invaro Home Hero) -->
-    <section class="section hero">
-      <img
-        src="assets/images/generated/hero-curtains-wide.jpg"
-        alt="Gorden Blackout Custom Lestari Interiors Batam"
-        class="hero-bg"
-      />
-      <div class="hero-overlay" aria-hidden="true"></div>
+    <!-- SECTION 1: HERO (4 Authentic Documentation Slides; Slide 1 loads immediately, Slides 2-4 on demand) -->
+    <section class="section hero" id="home-hero">
+      <div class="hero-slides" id="hero-slides">
+        <div class="hero-slide is-active" data-slide-index="0">
+          <img
+            src="https://cdn.jsdelivr.net/gh/muhammadhammud001-collab/cdn-gambar@48bc88f23586ae824091d1630202bac5e4463b2d/lestari/hero-01-gorden-emas-jendela-tinggi.webp"
+            alt="Dokumentasi pemasangan gorden emas pada deretan jendela tinggi oleh Lestari Interiors Batam"
+            width="1192"
+            height="1600"
+            fetchpriority="high"
+            decoding="async"
+            data-cdn-img
+            class="hero-slide-img _s1"
+          />
+        </div>
+        <div class="hero-slide" data-slide-index="1">
+          <img
+            data-src="https://cdn.jsdelivr.net/gh/muhammadhammud001-collab/cdn-gambar@48bc88f23586ae824091d1630202bac5e4463b2d/lestari/hero-02-ruang-rapat-gorden-gelap.webp"
+            alt="Dokumentasi pemasangan gorden gelap rapi pada jendela ruang rapat oleh Lestari Interiors Batam"
+            width="966"
+            height="1280"
+            decoding="async"
+            data-cdn-img
+            class="hero-slide-img _s2"
+          />
+        </div>
+        <div class="hero-slide" data-slide-index="2">
+          <img
+            data-src="https://cdn.jsdelivr.net/gh/muhammadhammud001-collab/cdn-gambar@48bc88f23586ae824091d1630202bac5e4463b2d/lestari/hero-03-gorden-abu-jendela-segitiga.webp"
+            alt="Dokumentasi pemasangan gorden abu dengan vitrase putih di bawah jendela segitiga tinggi"
+            width="1200"
+            height="1600"
+            decoding="async"
+            data-cdn-img
+            class="hero-slide-img _s3"
+          />
+        </div>
+        <div class="hero-slide" data-slide-index="3">
+          <img
+            data-src="https://cdn.jsdelivr.net/gh/muhammadhammud001-collab/cdn-gambar@48bc88f23586ae824091d1630202bac5e4463b2d/lestari/hero-04-ruang-keluarga-plafon-tinggi.webp"
+            alt="Dokumentasi pemasangan vitrase tinggi pada ruang keluarga berplafon tinggi di Batam"
+            width="960"
+            height="1280"
+            decoding="async"
+            data-cdn-img
+            class="hero-slide-img _s4"
+          />
+        </div>
+      </div>
+      <div class="hero-overlay for-slider" aria-hidden="true"></div>
 
       <div class="container hero-wrapper">
         <div class="hero-title-wrap">
           <h1 class="hero-title v1" data-split>LESTARI - INTERIORS</h1>
+
+          <div class="hero-slider-controls" role="group" aria-label="Kontrol foto utama beranda">
+            <button type="button" class="hero-ctrl-btn" id="hero-prev" aria-label="Foto utama sebelumnya">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+            </button>
+            <div class="hero-dots-group" id="hero-dots">
+              <button type="button" class="hero-dot is-active" data-hero-dot="0" aria-label="Tampilkan foto utama 1" aria-current="true">
+                <span class="hero-dot-pill"></span>
+              </button>
+              <button type="button" class="hero-dot" data-hero-dot="1" aria-label="Tampilkan foto utama 2" aria-current="false">
+                <span class="hero-dot-pill"></span>
+              </button>
+              <button type="button" class="hero-dot" data-hero-dot="2" aria-label="Tampilkan foto utama 3" aria-current="false">
+                <span class="hero-dot-pill"></span>
+              </button>
+              <button type="button" class="hero-dot" data-hero-dot="3" aria-label="Tampilkan foto utama 4" aria-current="false">
+                <span class="hero-dot-pill"></span>
+              </button>
+            </div>
+            <button type="button" class="hero-ctrl-btn" id="hero-next" aria-label="Foto utama berikutnya">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </button>
+            <span class="hero-slide-count" id="hero-slide-count" aria-live="polite">01 / 04</span>
+          </div>
         </div>
 
         <div class="hero-bottom">
-          <!-- White Featured Card (Exact Luna Chair Structure; Price left blank as unconfirmed) -->
-          <a href="services.html#gorden-blackout" class="hero-product" data-reveal>
+          <!-- White Featured Card (Links to Katalog; zero price) -->
+          <a href="katalog.html" class="hero-product" data-reveal>
             <img
-              src="assets/images/real/photo-20261224-090628-tt7h4x.jpg"
-              alt="Gorden Blackout Custom Metode Uap"
+              src="assets/images/generated/curtain-accessories-rail.jpg"
+              alt="Katalog model gorden custom dan blinds Lestari Interiors"
+              width="640"
+              height="800"
+              decoding="async"
               class="hero-product-img"
             />
             <div class="hero-product-content">
               <div class="product-nmae-wrap">
-                <p class="body-text-l black">Gorden Blackout</p>
-                <p class="body-text-s">Bahan tebal penahan panas dengan lipatan metode uap rapi</p>
+                <p class="body-text-l black">Katalog Gorden &amp; Blinds</p>
+                <p class="body-text-s">Lihat pilihan model gorden custom &amp; blinds siap survei gratis</p>
               </div>
               <div class="product-price-wrap">
-                <p class="body-text-m black"></p>
+                <span class="body-text-s black">Lihat Katalog</span>
                 <span class="arrow-button" aria-hidden="true" id="hero-card-arrow"></span>
               </div>
             </div>
@@ -97,6 +171,8 @@
                 <img
                   src="assets/images/generated/curtain-swatch-emblem.jpg"
                   alt=""
+                  loading="lazy"
+                  decoding="async"
                   class="sub-vector"
                 />
                 <span class="sub-title">)</span>
@@ -121,8 +197,10 @@
             </div>
             <div class="img-wrap shutter">
               <img
-                src="assets/images/real/photo-20261224-090628-sv7hcx.jpg"
-                alt="Gorden tinggi area tangga Lestari Interiors Batam"
+                src="assets/images/real/photo-20261224-090628-u88d09.jpg"
+                alt="Pemasangan gorden model Spanyol klasik oleh Lestari Interiors Batam"
+                loading="lazy"
+                decoding="async"
                 class="about-left-img"
               />
             </div>
@@ -131,8 +209,10 @@
           <div class="about-right">
             <div class="img-wrap shutter">
               <img
-                src="assets/images/real/photo-20261224-090628-pau5jb.jpg"
-                alt="Gorden blackout lantai ke plafon Lestari Interiors"
+                src="assets/images/real/photo-20261224-090629-5xltd3.jpg"
+                alt="Pemasangan gorden poni lipat pintu utama oleh Lestari Interiors Batam"
+                loading="lazy"
+                decoding="async"
                 class="about-img"
               />
             </div>
@@ -152,7 +232,7 @@
       </div>
     </section>
 
-    <!-- SECTION 3: FEATURED PROJECTS -->
+    <!-- SECTION 3: FEATURED PROJECTS (KARYA TERPASANG — "Lihat Semua" links to Galeri /projects.html) -->
     <section class="section project">
       <div class="container">
         <div class="sub-with-button middle">
@@ -172,7 +252,7 @@
       </div>
     </section>
 
-    <!-- SECTION 4: OUR SERVICES (Desktop Rows + Mobile Horizontal Card Marquee) -->
+    <!-- SECTION 4: OUR SERVICES (Desktop Rows + Mobile Horizontal Link Card Marquee) -->
     <section class="section service">
       <div class="container">
         <div class="sub-with-button middle">
@@ -197,6 +277,8 @@
       <img
         src="assets/images/generated/process-bg-blurred.jpg"
         alt=""
+        loading="lazy"
+        decoding="async"
         class="process-bg-img"
         aria-hidden="true"
       />
@@ -212,6 +294,8 @@
             <img
               src="assets/images/generated/fabric-catalog-survey.jpg"
               alt="Konsultasi WhatsApp dan katalog kain"
+              loading="lazy"
+              decoding="async"
               class="process-card-img"
             />
             <div class="process-card-info-wrap">
@@ -225,6 +309,8 @@
               <img
                 src="assets/images/generated/floorplan-01.png"
                 alt="Denah survei pengukuran jendela ke rumah"
+                loading="lazy"
+                decoding="async"
                 class="group-img"
               />
             </div>
@@ -238,6 +324,8 @@
             <img
               src="assets/images/generated/curtain-steam-workshop.jpg"
               alt="Proses jahit custom dan metode uap"
+              loading="lazy"
+              decoding="async"
               class="process-card-img"
             />
             <div class="process-card-info-wrap">
@@ -251,6 +339,8 @@
               <img
                 src="assets/images/generated/floorplan-02.png"
                 alt="Denah instalasi gorden dan blinds"
+                loading="lazy"
+                decoding="async"
                 class="group-img"
               />
             </div>
@@ -295,8 +385,10 @@
             </div>
             <div class="img-wrap shutter">
               <img
-                src="assets/images/generated/wide-drapery-showcase.jpg"
-                alt="Ruang tamu dengan gorden custom dan vitrase"
+                src="assets/images/generated/office-vertical-blinds.jpg"
+                alt="Tirai vertical blinds untuk ruang kerja dan kantor di Batam"
+                loading="lazy"
+                decoding="async"
                 class="choose-img _01"
               />
             </div>
@@ -324,8 +416,10 @@
             <div class="choose-left">
               <div class="img-wrap shutter">
                 <img
-                  src="assets/images/generated/fabric-catalog-survey.jpg"
-                  alt="Sampel katalog kain blackout Lestari Interiors"
+                  src="assets/images/generated/horizontal-wood-blinds.jpg"
+                  alt="Tirai horizontal blinds minimalis Lestari Interiors"
+                  loading="lazy"
+                  decoding="async"
                   class="choose-img _01"
                 />
               </div>
@@ -349,8 +443,10 @@
               </div>
               <div class="img-wrap shutter">
                 <img
-                  src="assets/images/real/photo-20261224-090628-9fcyhb.jpg"
-                  alt="Hasil pemasangan gorden mocha dan vitrase Lestari Interiors"
+                  src="assets/images/real/photo-20261224-090628-sar9ar.jpg"
+                  alt="Hasil pemasangan gorden cokelat espresso dan vitrase oleh Lestari Interiors"
+                  loading="lazy"
+                  decoding="async"
                   class="choose-img _02"
                 />
               </div>
@@ -366,6 +462,8 @@
         <img
           src="assets/images/generated/wide-drapery-showcase.jpg"
           alt="Interior Gorden Custom Lestari Interiors Batam"
+          loading="lazy"
+          decoding="async"
         />
       </div>
 
@@ -397,7 +495,7 @@
 
       <div class="button-state-wrap">
         <button type="button" class="button-state" id="work-play-toggle" aria-label="Jeda atau Putar Animasi">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" id="work-play-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" id="work-play-icon" aria-hidden="true">
             <rect x="6" y="5" width="4" height="14" />
             <rect x="14" y="5" width="4" height="14" />
           </svg>
@@ -405,7 +503,7 @@
       </div>
     </section>
 
-    <!-- SECTION 8: OUR PRODUCTS / CATALOG SLIDER -->
+    <!-- SECTION 8: KOLEKSI PILIHAN (Link-Preview Cards to Katalog — Zero Duplicate Catalog Photos) -->
     <section class="section product">
       <div class="container">
         <div class="sub-with-button middle">
@@ -413,17 +511,24 @@
             <div id="tag-product"></div>
             <h2 class="sub-title" data-split>KOLEKSI PILIHAN</h2>
           </div>
-          <div class="slider-header-arrows">
-            <button type="button" class="slide-arrow left" id="prod-prev" aria-label="Sebelumnya">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M20 12H4M4 12L10 6M4 12L10 18" />
-              </svg>
-            </button>
-            <button type="button" class="slide-arrow right" id="prod-next" aria-label="Berikutnya">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M4 12H20M20 12L14 6M20 12L14 18" />
-              </svg>
-            </button>
+          <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+            <a href="katalog.html" class="button">
+              <span class="button-dot"></span>
+              <span class="button-text">Buka Katalog</span>
+              <span class="button-overlay"></span>
+            </a>
+            <div class="slider-header-arrows">
+              <button type="button" class="slide-arrow left" id="prod-prev" aria-label="Sebelumnya">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M20 12H4M4 12L10 6M4 12L10 18" />
+                </svg>
+              </button>
+              <button type="button" class="slide-arrow right" id="prod-next" aria-label="Berikutnya">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M4 12H20M20 12L14 6M20 12L14 18" />
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -453,8 +558,10 @@
             </div>
             <div class="img-wrap shutter">
               <img
-                src="assets/images/real/photo-20261224-090628-l5wgw3.jpg"
-                alt="Kamar tidur dengan gorden blackout dan wallpaper"
+                src="assets/images/real/photo-20261224-090628-9fcyhb.jpg"
+                alt="Gorden blackout mocha berponi lengkung dan vitrase putih"
+                loading="lazy"
+                decoding="async"
                 class="blog-left-img"
               />
             </div>
@@ -483,10 +590,126 @@
       document.getElementById("tag-process").innerHTML = window.buildTag("Cara Kerja", true);
       document.getElementById("tag-choose").innerHTML = window.buildTag("Mengapa Memilih Kami");
       document.getElementById("tag-work").innerHTML = window.buildTag("Survei Gratis Se-Batam", true);
-      document.getElementById("tag-product").innerHTML = window.buildTag("Katalog Layanan");
+      document.getElementById("tag-product").innerHTML = window.buildTag("Katalog Produk");
       document.getElementById("tag-blog").innerHTML = window.buildTag("Artikel");
 
-      // Projects: Top 3 Staggered + Bottom 2 Offset Desktop
+      /* ======================================================================
+         HERO 4-SLIDE CONTROLLER (On-demand slide loading, keyboard, reduced-motion)
+         ====================================================================== */
+      const heroSec = document.getElementById("home-hero");
+      const slideEls = Array.from(document.querySelectorAll("#hero-slides .hero-slide"));
+      const dotEls = Array.from(document.querySelectorAll("#hero-dots .hero-dot"));
+      const countEl = document.getElementById("hero-slide-count");
+      const reducedMotion =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let heroIdx = 0;
+      let heroTimer = null;
+      let heroPaused = false;
+
+      function ensureSlideImageLoaded(index) {
+        const slide = slideEls[index];
+        if (!slide) return Promise.resolve();
+        const img = slide.querySelector("img");
+        if (!img) return Promise.resolve();
+        if (!img.getAttribute("src") && img.dataset.src) {
+          img.setAttribute("src", img.dataset.src);
+        }
+        if (img.complete) return Promise.resolve();
+        return new Promise((resolve) => {
+          const done = () => resolve();
+          img.addEventListener("load", done, { once: true });
+          img.addEventListener("error", done, { once: true });
+        });
+      }
+
+      function goToHeroSlide(nextIndex) {
+        const total = slideEls.length;
+        const target = ((nextIndex % total) + total) % total;
+        if (target === heroIdx) return;
+
+        ensureSlideImageLoaded(target).then(() => {
+          heroIdx = target;
+          slideEls.forEach((el, i) => {
+            el.classList.toggle("is-active", i === heroIdx);
+          });
+          dotEls.forEach((btn, i) => {
+            const active = i === heroIdx;
+            btn.classList.toggle("is-active", active);
+            btn.setAttribute("aria-current", active ? "true" : "false");
+          });
+          if (countEl) {
+            countEl.textContent = `0${heroIdx + 1} / 0${total}`;
+          }
+        });
+      }
+
+      function startHeroAuto() {
+        stopHeroAuto();
+        if (reducedMotion || heroPaused) return;
+        heroTimer = window.setInterval(() => {
+          goToHeroSlide(heroIdx + 1);
+        }, 5600);
+      }
+
+      function stopHeroAuto() {
+        if (heroTimer) {
+          window.clearInterval(heroTimer);
+          heroTimer = null;
+        }
+      }
+
+      document.getElementById("hero-prev").addEventListener("click", () => {
+        goToHeroSlide(heroIdx - 1);
+        startHeroAuto();
+      });
+
+      document.getElementById("hero-next").addEventListener("click", () => {
+        goToHeroSlide(heroIdx + 1);
+        startHeroAuto();
+      });
+
+      dotEls.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          goToHeroSlide(Number(btn.dataset.heroDot));
+          startHeroAuto();
+        });
+      });
+
+      heroSec.addEventListener("mouseenter", () => {
+        heroPaused = true;
+        stopHeroAuto();
+      });
+      heroSec.addEventListener("mouseleave", () => {
+        heroPaused = false;
+        startHeroAuto();
+      });
+      heroSec.addEventListener("focusin", () => {
+        heroPaused = true;
+        stopHeroAuto();
+      });
+      heroSec.addEventListener("focusout", (e) => {
+        if (!heroSec.contains(e.relatedTarget)) {
+          heroPaused = false;
+          startHeroAuto();
+        }
+      });
+
+      heroSec.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          goToHeroSlide(heroIdx - 1);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          goToHeroSlide(heroIdx + 1);
+        }
+      });
+
+      startHeroAuto();
+
+      /* ======================================================================
+         SECTION 3: KARYA TERPASANG (5 Unique Existing Real Installation Photos)
+         ====================================================================== */
       const imgMods = ["_01", "_02", "_03"];
       document.getElementById("home-project-grid").innerHTML = DATA.projects
         .slice(0, 3)
@@ -494,7 +717,7 @@
           (p, i) => `
           <a href="project-detail.html?id=${p.id}" class="project-card">
             <div class="project-img-wrap img-wrap shutter">
-              <img src="${p.img}" alt="${p.title}" class="project-img ${imgMods[i]}" />
+              <img src="${p.img}" alt="${p.title}" loading="lazy" decoding="async" class="project-img ${imgMods[i]}" />
               ${window.buildHoverBelt("Lihat detail")}
             </div>
             <div class="project-card-content">
@@ -517,7 +740,7 @@
           (p, i) => `
           <a href="project-detail.html?id=${p.id}" class="project-card ${flexSide[i]}">
             <div class="project-img-wrap img-wrap shutter">
-              <img src="${p.img}" alt="${p.title}" class="project-img ${flexMods[i]}" />
+              <img src="${p.img}" alt="${p.title}" loading="lazy" decoding="async" class="project-img ${flexMods[i]}" />
               ${window.buildHoverBelt("Lihat detail")}
             </div>
             <div class="project-card-content">
@@ -532,7 +755,9 @@
         )
         .join("");
 
-      // Services Desktop 5 Hover Rows
+      /* ======================================================================
+         SECTION 4: SERVICES (Typographic Hover Rows + Mobile Link Cards)
+         ====================================================================== */
       document.getElementById("home-services-desk").innerHTML = DATA.services
         .map(
           (s) => `
@@ -550,9 +775,7 @@
                 </div>
               </div>
             </div>
-            <div class="service-img-wrap" aria-hidden="true">
-              <img src="${s.img}" alt="" class="service-card-img-float" />
-            </div>
+            <div class="service-img-wrap" aria-hidden="true"></div>
             <div class="arrow-block" aria-hidden="true">
               <span class="arrow-wrap">
                 <span class="service-arrow-icon _01">${window.ARROW_UP_RIGHT_SVG}</span>
@@ -564,13 +787,15 @@
         )
         .join("");
 
-      // Services Mobile Horizontal Marquee Loop (.service-iteam-holder.tablet)
       const mobCards = DATA.services
         .map(
           (s) => `
-          <a href="services.html#${s.id}" class="service-iteam-card">
-            <img src="${s.img}" alt="${s.title}" class="service-iteam-img" />
-            <div class="service-iteam-content">
+          <a href="services.html#${s.id}" class="service-iteam-card no-img">
+            <div class="service-iteam-top">
+              <span class="body-text-s black">${s.num}</span>
+              <span style="width:20px;height:20px;display:inline-flex" aria-hidden="true">${window.ARROW_UP_RIGHT_SVG}</span>
+            </div>
+            <div class="service-iteam-content" style="padding:0">
               <h3 class="h6 v2">${s.title}</h3>
               <p class="body-text-s grey">${s.shortDesc}</p>
             </div>
@@ -580,7 +805,9 @@
         .join("");
       document.getElementById("home-services-mob").innerHTML = `<div class="marquee-track">${mobCards}${mobCards}</div>`;
 
-      // Work Play/Pause Toggle
+      /* ======================================================================
+         SECTION 7: WORK SHOWCASE PLAY/PAUSE TOGGLE
+         ====================================================================== */
       const workSec = document.getElementById("work-section");
       const workBtn = document.getElementById("work-play-toggle");
       const workIcon = document.getElementById("work-play-icon");
@@ -591,23 +818,26 @@
           : '<rect x="6" y="5" width="4" height="14" /><rect x="14" y="5" width="4" height="14" />';
       });
 
-      // Catalog Slider + Mobile Dots (Prices left blank cleanly)
+      /* ======================================================================
+         SECTION 8: KOLEKSI PILIHAN (8 Editorial Link-Preview Cards -> katalog.html)
+         ====================================================================== */
       const prodTrack = document.getElementById("prod-track");
       const prodDots = document.getElementById("prod-dots");
       const prodViewport = document.getElementById("prod-viewport");
 
-      prodTrack.innerHTML = DATA.products
+      prodTrack.innerHTML = DATA.catalogItems
         .map(
-          (item) => `
+          (item, idx) => `
           <div class="product-mask">
-            <a href="${item.link}" class="product-card">
-              <div class="project-img-wrap img-wrap shutter">
-                <img src="${item.img}" alt="${item.title}" class="product-img" />
-                ${window.buildHoverBelt("Lihat detail")}
+            <a href="katalog.html#${item.id}" class="catalog-link-card">
+              <div class="catalog-link-top">
+                <span class="catalog-link-num">MODEL 0${idx + 1}</span>
+                <span class="catalog-link-icon" aria-hidden="true">${window.STARBURST_SVG}</span>
               </div>
-              <div class="product-name-wrap">
-                <h3 class="h6 v2">${item.title}</h3>
-                <p class="body-text-m black">${item.price}</p>
+              <h3 class="h5 v2 catalog-link-title">${item.title}</h3>
+              <div class="catalog-link-foot">
+                <span>Lihat di Katalog</span>
+                <span class="catalog-link-arrow" aria-hidden="true">${window.ARROW_UP_RIGHT_SVG}</span>
               </div>
             </a>
           </div>
@@ -615,10 +845,10 @@
         )
         .join("");
 
-      prodDots.innerHTML = DATA.products
+      prodDots.innerHTML = DATA.catalogItems
         .map(
           (_, idx) =>
-            `<button type="button" class="slide-dot${idx === 0 ? " is-active" : ""}" data-idx="${idx}" aria-label="Slide ${idx + 1}"></button>`
+            `<button type="button" class="slide-dot${idx === 0 ? " is-active" : ""}" data-idx="${idx}" aria-label="Model ${idx + 1}"></button>`
         )
         .join("");
 
@@ -650,7 +880,9 @@
         { passive: true }
       );
 
-      // Home Articles List
+      /* ======================================================================
+         SECTION 9: HOME ARTICLES LIST
+         ====================================================================== */
       document.getElementById("home-blog-list").innerHTML = DATA.blogs
         .slice(0, 3)
         .map(
@@ -663,7 +895,7 @@
                 <span class="blog-gap"></span>
                 <span class="body-text-s">${b.date}</span>
               </span>
-              <span style="width:28px;height:28px;display:inline-flex">${window.ARROW_RIGHT_SVG}</span>
+              <span style="width:28px;height:28px;display:inline-flex" aria-hidden="true">${window.ARROW_RIGHT_SVG}</span>
             </div>
           </a>
         `

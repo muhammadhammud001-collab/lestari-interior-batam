@@ -92,7 +92,8 @@
       { label: "Beranda", href: "index.html" },
       { label: "Tentang", href: "about.html" },
       { label: "Layanan", href: "services.html" },
-      { label: "Proyek", href: "projects.html" },
+      { label: "Katalog", href: "katalog.html" },
+      { label: "Galeri", href: "projects.html" },
       { label: "Artikel", href: "blogs.html" },
       { label: "Kontak", href: "contact.html" },
     ];
@@ -142,6 +143,7 @@
               id="desk-menu-btn"
               aria-label="Buka Menu"
               aria-expanded="false"
+              aria-controls="nav-mega-menu"
             >
               <span class="menu-text">Menu</span>
               <span class="menu-button-inner" aria-hidden="true">
@@ -158,6 +160,7 @@
               id="mob-menu-btn"
               aria-label="Menu Navigasi"
               aria-expanded="false"
+              aria-controls="mobile-nav-overlay"
             >
               <span class="menu-text">Menu</span>
               <span class="menu-button-inner" aria-hidden="true">
@@ -170,7 +173,7 @@
         </div>
 
         <!-- Verbatim Mobile Dropdown Overlay (.w-nav-overlay > .nav-menu-block) -->
-        <div class="mobile-nav-overlay" id="mobile-nav-overlay" aria-hidden="true">
+        <div class="mobile-nav-overlay" id="mobile-nav-overlay" aria-hidden="true" inert>
           <nav class="nav-menu-block" aria-label="Navigasi Mobile">
             <div class="nav-menu-list">
               ${mobileLinks}
@@ -180,7 +183,7 @@
       </header>
 
       <!-- Verbatim Desktop Right 50% Slide-Over (.nav-mega-menu > .mega-menu, NO backdrop dimming) -->
-      <div class="nav-mega-menu" id="nav-mega-menu" aria-hidden="true">
+      <div class="nav-mega-menu" id="nav-mega-menu" aria-hidden="true" inert>
         <div class="mega-menu-dismiss-zone" id="mega-menu-dismiss"></div>
         <aside class="mega-menu" aria-label="Navigasi Utama">
           <button type="button" class="cross-icon-wrap" id="desk-menu-close" aria-label="Tutup Menu">
@@ -211,31 +214,55 @@
     function openDeskMenu() {
       megaMenu.classList.add("is-open");
       megaMenu.setAttribute("aria-hidden", "false");
+      megaMenu.removeAttribute("inert");
       deskBtn.setAttribute("aria-expanded", "true");
+      deskClose.focus();
     }
 
-    function closeDeskMenu() {
+    function closeDeskMenu(restoreFocus = false) {
+      const wasOpen = megaMenu.classList.contains("is-open");
       megaMenu.classList.remove("is-open");
       megaMenu.setAttribute("aria-hidden", "true");
+      megaMenu.setAttribute("inert", "");
       deskBtn.setAttribute("aria-expanded", "false");
+      if (restoreFocus && wasOpen) {
+        deskBtn.focus();
+      }
+    }
+
+    function closeMobMenu(restoreFocus = false) {
+      const wasOpen = mobOverlay.classList.contains("is-open");
+      mobOverlay.classList.remove("is-open");
+      mobOverlay.setAttribute("aria-hidden", "true");
+      mobOverlay.setAttribute("inert", "");
+      mobBtn.setAttribute("aria-expanded", "false");
+      if (restoreFocus && wasOpen) {
+        mobBtn.focus();
+      }
     }
 
     function toggleMobMenu() {
-      const open = mobOverlay.classList.toggle("is-open");
-      mobOverlay.setAttribute("aria-hidden", open ? "false" : "true");
-      mobBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      const open = !mobOverlay.classList.contains("is-open");
+      if (open) {
+        mobOverlay.classList.add("is-open");
+        mobOverlay.setAttribute("aria-hidden", "false");
+        mobOverlay.removeAttribute("inert");
+        mobBtn.setAttribute("aria-expanded", "true");
+      } else {
+        closeMobMenu(false);
+      }
     }
 
     deskBtn.addEventListener("click", openDeskMenu);
-    deskClose.addEventListener("click", closeDeskMenu);
-    deskDismiss.addEventListener("click", closeDeskMenu);
+    deskClose.addEventListener("click", () => closeDeskMenu(true));
+    deskDismiss.addEventListener("click", () => closeDeskMenu(false));
     mobBtn.addEventListener("click", toggleMobMenu);
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        closeDeskMenu();
-        mobOverlay.classList.remove("is-open");
-        mobBtn.setAttribute("aria-expanded", "false");
+        if (document.querySelector(".lightbox-modal.is-open")) return;
+        closeDeskMenu(true);
+        closeMobMenu(true);
       }
     });
   }
@@ -254,6 +281,8 @@
             src="assets/images/generated/footer-interior-wide.jpg"
             alt="Interior Gorden Custom Lestari Interiors Batam"
             class="footer-img"
+            loading="lazy"
+            decoding="async"
             data-parallax-img
           />
         </div>
@@ -265,6 +294,8 @@
                 <img
                   src="assets/images/logo-lockup.png"
                   alt="Lestari Interiors — Rekomendasi Gorden & Blinds"
+                  loading="lazy"
+                  decoding="async"
                 />
               </a>
               <p class="footer-para">
@@ -295,7 +326,8 @@
                   <a href="index.html" class="footer-link">Beranda</a>
                   <a href="about.html" class="footer-link">Tentang</a>
                   <a href="services.html" class="footer-link">Layanan</a>
-                  <a href="projects.html" class="footer-link">Proyek</a>
+                  <a href="katalog.html" class="footer-link">Katalog</a>
+                  <a href="projects.html" class="footer-link">Galeri</a>
                   <a href="blogs.html" class="footer-link">Artikel</a>
                   <a href="contact.html" class="footer-link">Kontak</a>
                 </div>
@@ -319,6 +351,7 @@
                   <a href="${DATA.brand.mapsUrl}" target="_blank" rel="noopener noreferrer" class="footer-link">Ps. Mega Legenda A3/7</a>
                   <a href="${DATA.brand.instagram}" target="_blank" rel="noopener noreferrer" class="footer-link">Instagram</a>
                   <a href="${DATA.brand.tiktok}" target="_blank" rel="noopener noreferrer" class="footer-link">TikTok</a>
+                  <a href="${DATA.brand.facebook}" target="_blank" rel="noopener noreferrer" class="footer-link" aria-label="Facebook Lestari Interiors">Facebook</a>
                   <a href="${DATA.brand.whatsappSurveyUrl}" target="_blank" rel="noopener noreferrer" class="footer-link">Chat WhatsApp</a>
                 </div>
               </div>
@@ -329,16 +362,19 @@
             <div class="footer-bottom-content">
               <div class="social-media-wrapper">
                 <a href="${DATA.brand.whatsappSurveyUrl}" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="WhatsApp">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
                 </a>
                 <a href="${DATA.brand.instagram}" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
                 </a>
                 <a href="${DATA.brand.tiktok}" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="TikTok">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                </a>
+                <a href="${DATA.brand.facebook}" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook Lestari Interiors">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
                 </a>
                 <a href="${DATA.brand.mapsUrl}" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Google Maps">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
                 </a>
               </div>
               <p class="body-text-s grey">
@@ -436,9 +472,11 @@
             ${desktopCards}
             <div class="img-wrap shutter">
               <img
-                src="assets/images/real/photo-20261224-090628-dlx1w6.jpg"
-                alt="Gorden blackout taupe Lestari Interiors Batam"
+                src="assets/images/generated/curtain-accessories-rail.jpg"
+                alt="Kelengkapan rel dan aksesoris gorden Lestari Interiors Batam"
                 class="benefit-img"
+                loading="lazy"
+                decoding="async"
               />
             </div>
           </div>
@@ -510,9 +548,53 @@
   };
 
   /* ========================================================================
+     HONEST CDN IMAGE FALLBACK (Log error + informational state, never fake photo)
+     ======================================================================== */
+  window.attachCdnFallbacks = function (root = document) {
+    const imgs = root.querySelectorAll('img[data-cdn-img], img[src*="cdn.jsdelivr.net"], img[data-src*="cdn.jsdelivr.net"]');
+    imgs.forEach((img) => {
+      if (img.dataset.fallbackBound) return;
+      img.dataset.fallbackBound = "1";
+
+      function handleFail() {
+        const failedUrl = img.currentSrc || img.getAttribute("src") || img.dataset.src || "(unknown)";
+        console.warn("[Lestari Interiors] Gagal memuat aset gambar CDN:", failedUrl);
+        if (img.dataset.fallbackApplied) return;
+        img.dataset.fallbackApplied = "1";
+        img.classList.add("is-cdn-failed");
+
+        const host = img.parentElement;
+        if (!host) return;
+        host.classList.add("has-cdn-fallback");
+
+        if (!host.querySelector(".cdn-fallback-state")) {
+          const box = document.createElement("div");
+          box.className = "cdn-fallback-state";
+          box.setAttribute("role", "status");
+          box.innerHTML =
+            '<p class="body-text-s black">Foto dokumentasi belum dapat dimuat saat ini.</p>' +
+            '<p class="body-text-s">Hubungi WhatsApp kami untuk melihat foto lengkap.</p>';
+          host.appendChild(box);
+        }
+      }
+
+      img.addEventListener("error", handleFail);
+      if (img.complete && img.getAttribute("src") && img.naturalWidth === 0) {
+        handleFail();
+      }
+    });
+  };
+
+  /* ========================================================================
      60FPS MOTION ENGINE (Word Masks, 8-Pillar Shutters, Passive rAF Scrub)
      ======================================================================== */
+  function prefersReducedMotion() {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
   function prepareAnimations() {
+    const reduced = prefersReducedMotion();
+
     // 1. Lightweight GPU word masks (3-5 nodes per heading -> zero lag!)
     document.querySelectorAll("[data-split]").forEach((el) => {
       if (el.dataset.splitReady) return;
@@ -520,7 +602,7 @@
       const words = el.textContent.trim().split(/\s+/);
       el.innerHTML = words
         .map((w, i) => {
-          const delay = (i * 0.06).toFixed(2);
+          const delay = reduced ? "0.00" : (i * 0.06).toFixed(2);
           return `<span class="word-mask"><span class="word-inner" style="transition-delay:${delay}s">${w}</span></span>`;
         })
         .join(" ");
@@ -533,9 +615,9 @@
       }
     });
 
-    // 3. Single IntersectionObserver
+    // 3. Single IntersectionObserver (or immediate reveal under reduced motion)
     const targets = document.querySelectorAll("[data-split], [data-reveal], .img-wrap.shutter");
-    if (!("IntersectionObserver" in window)) {
+    if (reduced || !("IntersectionObserver" in window)) {
       targets.forEach((t) => {
         t.classList.add("is-inview", "is-revealed");
       });
@@ -561,6 +643,7 @@
   }
 
   function initSmoothScrollScrub() {
+    if (prefersReducedMotion()) return;
     let ticking = false;
 
     function frame() {
@@ -630,6 +713,7 @@
     if (typeof window.initPage === "function") {
       window.initPage();
     }
+    window.attachCdnFallbacks();
     prepareAnimations();
     initSmoothScrollScrub();
   });

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Artikel | Lestari Interiors Batam</title>
   <meta name="description" content="Artikel dan panduan gorden custom, metode uap, serta blinds dari Lestari Interiors Batam." />
+  <link rel="canonical" href="https://lestari-interior-batam.pages.dev/blog-detail.html" id="bd-canonical" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -46,6 +47,7 @@
       const b = DATA.blogs.find((item) => item.id === id) || DATA.blogs[0];
 
       document.title = `${b.title} | Lestari Interiors Batam`;
+      document.getElementById("bd-canonical").href = `https://lestari-interior-batam.pages.dev/blog-detail.html?id=${b.id}`;
       document.getElementById("bd-tag").innerHTML = window.buildTag(b.date);
       document.getElementById("bd-title").textContent = b.title;
       document.getElementById("bd-meta").innerHTML = `
@@ -53,12 +55,13 @@
         <span class="blog-gap"></span>
         <span class="body-text-s">${b.date}</span>
       `;
-      document.getElementById("bd-banner").innerHTML = `<img src="${b.img}" alt="${b.title}" />`;
+      document.getElementById("bd-banner").innerHTML = `<img src="${b.img}" alt="${b.title}" decoding="async" />`;
       document.getElementById("bd-prose").innerHTML = b.paragraphs
         .map((p) => `<p class="body-text-l">${p}</p>`)
         .join("");
       document.getElementById("bd-gallery").innerHTML = b.gallery
-        .map((src) => `<div class="img-wrap shutter"><img src="${src}" alt="${b.title}" /></div>`)
+        .filter((src) => src !== b.img)
+        .map((src) => `<div class="img-wrap shutter"><img src="${src}" alt="${b.title}" loading="lazy" decoding="async" /></div>`)
         .join("");
     };
   </script>

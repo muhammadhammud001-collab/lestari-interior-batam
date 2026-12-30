@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog Gorden Custom &amp; Blinds Batam | Lestari Interiors</title>
+  <meta
+    name="description"
+    content="Katalog model gorden custom Batam dan blinds Batam dari Lestari Interiors: Gorden + Vitrase, Roller Blind, Roman Shade, Vertical &amp; Venetian Blind dengan gratis survei ke lokasi."
+  />
+  <link rel="canonical" href="https://lestari-interior-batam.pages.dev/katalog.html" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/invaro.css" />
+</head>
+<body data-page="katalog">
+  <div id="site-navbar" data-variant="light"></div>
+
+  <main class="main">
+    <!-- SECTION 1: KATALOG HEADER -->
+    <section class="section catalog-hero">
+      <div class="container">
+        <div class="catalog-hero-inner">
+          <div id="catalog-tag"></div>
+          <h1 class="h1" data-split>KATALOG</h1>
+          <p class="body-text-l catalog-intro" data-reveal>
+            Temukan model gorden dan blinds yang sesuai kebutuhan ruangan Anda. Konsultasikan pilihan model dan bahan melalui WhatsApp.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 8 MODEL PRODUK -->
+    <section class="section catalog-section" aria-label="Daftar Model Gorden dan Blinds">
+      <div class="container">
+        <div class="catalog-grid" id="catalog-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: KATALOG KAIN (Placeholder Informasi Disengaja) -->
+    <section class="section fabric-catalog" aria-labelledby="fabric-catalog-heading">
+      <div class="container">
+        <div class="fabric-placeholder-box" id="fabric-catalog-mount" data-reveal>
+          <h2 class="h3 v2" id="fabric-catalog-heading">Katalog Kain</h2>
+          <p class="body-text-l fabric-note">
+            Pilihan kain lengkap dibawa saat survei gratis ke rumah Anda. Foto katalog kain menyusul.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    window.initPage = function () {
+      const DATA = window.LESTARI_DATA;
+      document.getElementById("catalog-tag").innerHTML = window.buildTag("Model Gorden & Blinds");
+
+      const gridEl = document.getElementById("catalog-grid");
+      gridEl.innerHTML = DATA.catalogItems
+        .map((item) => {
+          const waHref = window.buildCatalogWhatsAppUrl(item.title);
+          return `
+            <article class="catalog-card" id="${item.id}" data-reveal>
+              <div class="catalog-img-wrap img-wrap shutter">
+                <img
+                  src="${item.img}"
+                  alt="${item.alt}"
+                  width="${item.width}"
+                  height="${item.height}"
+                  loading="lazy"
+                  decoding="async"
+                  data-cdn-img
+                  class="catalog-img"
+                />
+              </div>
+              <div class="catalog-card-body">
+                <h2 class="h6 v2">${item.title}</h2>
+                <a
+                  href="${waHref}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="button catalog-wa-btn"
+                >
+                  <span class="button-dot"></span>
+                  <span class="button-text">Tanya Harga via WhatsApp</span>
+                  <span class="button-overlay"></span>
+                </a>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      // Struktur siap pakai bila pemilik menambahkan item kain di DATA.fabricCatalog.items
+      const fabricMount = document.getElementById("fabric-catalog-mount");
+      if (DATA.fabricCatalog && Array.isArray(DATA.fabricCatalog.items) && DATA.fabricCatalog.items.length > 0) {
+        const itemsHtml = DATA.fabricCatalog.items
+          .map(
+            (f) => `
+            <article class="catalog-card">
+              <div class="catalog-img-wrap">
+                <img src="${f.img}" alt="${f.alt || f.title}" loading="lazy" decoding="async" class="catalog-img" />
+              </div>
+              <div class="catalog-card-body">
+                <h3 class="h6 v2">${f.title}</h3>
+              </div>
+            </article>
+          `
+          )
+          .join("");
+        fabricMount.insertAdjacentHTML("beforeend", `<div class="catalog-grid" style="width:100%;margin-top:16px">${itemsHtml}</div>`);
+      }
+    };
+  </script>
+</body>
+</html>

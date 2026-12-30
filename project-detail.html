@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Detail Proyek | Lestari Interiors Batam</title>
   <meta name="description" content="Detail hasil pemasangan gorden custom dan blinds oleh Lestari Interiors Batam." />
+  <link rel="canonical" href="https://lestari-interior-batam.pages.dev/project-detail.html" id="pd-canonical" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -51,6 +52,7 @@
       const p = DATA.projects.find((item) => item.id === id) || DATA.projects[0];
 
       document.title = `${p.title} | Lestari Interiors Batam`;
+      document.getElementById("pd-canonical").href = `https://lestari-interior-batam.pages.dev/project-detail.html?id=${p.id}`;
       document.getElementById("pd-tag").innerHTML = window.buildTag("Detail Proyek");
       document.getElementById("pd-title").textContent = p.title;
 
@@ -66,13 +68,14 @@
         ${window.buildButton("Konsultasi WA", waHref, "primary", true)}
       `;
 
-      document.getElementById("pd-banner").innerHTML = `<img src="${p.img}" alt="${p.title}" />`;
+      document.getElementById("pd-banner").innerHTML = `<img src="${p.img}" alt="${p.title}" decoding="async" />`;
       document.getElementById("pd-prose").innerHTML = `
         <h2 class="h5 v2">${p.subtitle}</h2>
         <p class="body-text-l">${p.overview}</p>
       `;
       document.getElementById("pd-gallery").innerHTML = p.gallery
-        .map((src) => `<div class="img-wrap shutter"><img src="${src}" alt="${p.title}" /></div>`)
+        .filter((src) => src !== p.img)
+        .map((src) => `<div class="img-wrap shutter"><img src="${src}" alt="${p.title}" loading="lazy" decoding="async" /></div>`)
         .join("");
     };
   </script>
