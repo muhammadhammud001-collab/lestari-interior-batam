@@ -42,18 +42,65 @@
       </div>
     </section>
 
-    <!-- SECTION 3: KATALOG KAIN (Placeholder Informasi Disengaja) -->
-    <section class="section fabric-catalog" aria-labelledby="fabric-catalog-heading">
+    <!-- SECTION 3: KATALOG KAIN (10 Koleksi Kain Asli + Lightbox) -->
+    <section class="section fabric-catalog" id="katalog-kain" aria-labelledby="fabric-catalog-heading">
       <div class="container">
-        <div class="fabric-placeholder-box" id="fabric-catalog-mount" data-reveal>
+        <div class="fabric-catalog-header" data-reveal>
+          <div id="fabric-tag"></div>
           <h2 class="h3 v2" id="fabric-catalog-heading">Katalog Kain</h2>
+        </div>
+
+        <div class="fabric-grid" id="fabric-grid"></div>
+
+        <div class="fabric-closing-note" data-reveal>
           <p class="body-text-l fabric-note">
-            Pilihan kain lengkap dibawa saat survei gratis ke rumah Anda. Foto katalog kain menyusul.
+            Pilihan kain lengkap dibawa saat survei gratis ke rumah Anda.
           </p>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- ACCESSIBLE NATIVE LIGHTBOX MODAL (Reused Component Pattern) -->
+  <div
+    class="lightbox-modal"
+    id="fabric-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-label="Pratinjau foto koleksi kain"
+  >
+    <div class="lightbox-topbar">
+      <span class="lightbox-counter" id="flb-counter" aria-live="polite">1 / 10</span>
+      <button type="button" class="lightbox-close-btn" id="flb-close" aria-label="Tutup tampilan foto">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M5 5L19 19M19 5L5 19" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="lightbox-stage" id="flb-stage">
+      <button type="button" class="lightbox-nav-btn" id="flb-prev" aria-label="Koleksi kain sebelumnya">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+
+      <figure class="lightbox-figure">
+        <img src="" alt="" class="lightbox-img" id="flb-img" />
+      </figure>
+
+      <button type="button" class="lightbox-nav-btn" id="flb-next" aria-label="Koleksi kain berikutnya">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="lightbox-footer">
+      <p class="lightbox-caption" id="flb-caption"></p>
+    </div>
+  </div>
 
   <div id="site-footer"></div>
 
@@ -63,6 +110,7 @@
     window.initPage = function () {
       const DATA = window.LESTARI_DATA;
       document.getElementById("catalog-tag").innerHTML = window.buildTag("Model Gorden & Blinds");
+      document.getElementById("fabric-tag").innerHTML = window.buildTag("Koleksi Kain");
 
       const gridEl = document.getElementById("catalog-grid");
       gridEl.innerHTML = DATA.catalogItems
@@ -100,25 +148,166 @@
         })
         .join("");
 
-      // Struktur siap pakai bila pemilik menambahkan item kain di DATA.fabricCatalog.items
-      const fabricMount = document.getElementById("fabric-catalog-mount");
-      if (DATA.fabricCatalog && Array.isArray(DATA.fabricCatalog.items) && DATA.fabricCatalog.items.length > 0) {
-        const itemsHtml = DATA.fabricCatalog.items
-          .map(
-            (f) => `
-            <article class="catalog-card">
-              <div class="catalog-img-wrap">
-                <img src="${f.img}" alt="${f.alt || f.title}" loading="lazy" decoding="async" class="catalog-img" />
-              </div>
-              <div class="catalog-card-body">
-                <h3 class="h6 v2">${f.title}</h3>
+      /* ======================================================================
+         KATALOG KAIN: 10 KOLEKSI KAIN + ACCESSIBLE LIGHTBOX
+         ====================================================================== */
+      const fabricItems = (DATA.fabricCatalog && DATA.fabricCatalog.items) || [];
+      const fabricGrid = document.getElementById("fabric-grid");
+      fabricGrid.innerHTML = fabricItems
+        .map((item, idx) => {
+          const waHref = window.buildFabricWhatsAppUrl(item.title);
+          return `
+            <article class="fabric-card" id="${item.id}" data-reveal>
+              <button
+                type="button"
+                class="fabric-card-trigger"
+                data-fabric-idx="${idx}"
+                aria-label="Perbesar foto koleksi kain: ${item.title}"
+              >
+                <div class="fabric-img-wrap">
+                  <img
+                    src="${item.img}"
+                    alt="${item.alt}"
+                    width="${item.width}"
+                    height="${item.height}"
+                    loading="lazy"
+                    decoding="async"
+                    data-cdn-img
+                    class="fabric-img"
+                  />
+                  <span class="gallery-zoom-badge" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <circle cx="11" cy="11" r="7" />
+                      <path d="M20 20l-3.5-3.5M11 8v6M8 11h6" />
+                    </svg>
+                  </span>
+                </div>
+              </button>
+              <div class="fabric-card-body">
+                <h3 class="h6 v2 fabric-card-title">${item.title}</h3>
+                <a
+                  href="${waHref}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="button catalog-wa-btn"
+                >
+                  <span class="button-dot"></span>
+                  <span class="button-text">Tanya Harga via WhatsApp</span>
+                  <span class="button-overlay"></span>
+                </a>
               </div>
             </article>
-          `
-          )
-          .join("");
-        fabricMount.insertAdjacentHTML("beforeend", `<div class="catalog-grid" style="width:100%;margin-top:16px">${itemsHtml}</div>`);
+          `;
+        })
+        .join("");
+
+      const modal = document.getElementById("fabric-lightbox");
+      const lbImg = document.getElementById("flb-img");
+      const lbCaption = document.getElementById("flb-caption");
+      const lbCounter = document.getElementById("flb-counter");
+      const lbClose = document.getElementById("flb-close");
+      const lbPrev = document.getElementById("flb-prev");
+      const lbNext = document.getElementById("flb-next");
+      const lbStage = document.getElementById("flb-stage");
+
+      let currentIdx = 0;
+      let lastTriggerEl = null;
+
+      function updateLightbox(index) {
+        const total = fabricItems.length;
+        if (!total) return;
+        currentIdx = ((index % total) + total) % total;
+        const item = fabricItems[currentIdx];
+        lbImg.src = item.img;
+        lbImg.alt = item.alt;
+        lbCaption.textContent = item.title;
+        lbCounter.textContent = `${currentIdx + 1} / ${total}`;
       }
+
+      function openLightbox(index, triggerEl) {
+        lastTriggerEl = triggerEl || document.activeElement;
+        updateLightbox(index);
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        lbClose.focus();
+      }
+
+      function closeLightbox() {
+        if (!modal.classList.contains("is-open")) return;
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+          lastTriggerEl.focus();
+        }
+      }
+
+      fabricGrid.querySelectorAll(".fabric-card-trigger").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openLightbox(Number(btn.dataset.fabricIdx), btn);
+        });
+      });
+
+      lbClose.addEventListener("click", closeLightbox);
+      lbPrev.addEventListener("click", () => updateLightbox(currentIdx - 1));
+      lbNext.addEventListener("click", () => updateLightbox(currentIdx + 1));
+
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal || e.target === lbStage) {
+          closeLightbox();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (!modal.classList.contains("is-open")) return;
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closeLightbox();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          updateLightbox(currentIdx - 1);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          updateLightbox(currentIdx + 1);
+        } else if (e.key === "Tab") {
+          const focusables = [lbClose, lbPrev, lbNext];
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      let touchStartX = 0;
+      let touchStartY = 0;
+      modal.addEventListener(
+        "touchstart",
+        (e) => {
+          if (!e.changedTouches[0]) return;
+          touchStartX = e.changedTouches[0].clientX;
+          touchStartY = e.changedTouches[0].clientY;
+        },
+        { passive: true }
+      );
+      modal.addEventListener(
+        "touchend",
+        (e) => {
+          if (!e.changedTouches[0]) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+            if (dx < 0) updateLightbox(currentIdx + 1);
+            else updateLightbox(currentIdx - 1);
+          }
+        },
+        { passive: true }
+      );
     };
   </script>
 </body>

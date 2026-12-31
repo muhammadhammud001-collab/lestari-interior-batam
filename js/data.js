@@ -128,11 +128,92 @@ window.LESTARI_DATA = {
     },
   ],
 
-  /* Struktur Katalog Kain (Placeholder informasi disengaja; siap diisi item kain nantinya) */
+  /* 10 Koleksi Katalog Kain Asli (Hanya dipakai di section Katalog Kain pada halaman Katalog) */
   fabricCatalog: {
     title: "Katalog Kain",
-    note: "Pilihan kain lengkap dibawa saat survei gratis ke rumah Anda. Foto katalog kain menyusul.",
-    items: [],
+    note: "Pilihan kain lengkap dibawa saat survei gratis ke rumah Anda.",
+    items: [
+      {
+        id: "kain-01-netral",
+        title: "Katalog Kain Warna Netral",
+        img: "https://cdn.jsdelivr.net/gh/muhammadhammud001-collab/cdn-gambar@2e3b93970a9ccb49a93b9f1fc77fa9cd24b5f887/lestari/kain-01-netral-abu-krem-cokelat.webp",
+        width: 912,
+        height: 602,
+        alt: "Katalog Kain Warna Netral koleksi Lestari Interiors Batam",
+      },
+      {
+        id: "kain-02-art-collection",
+        title: "Art Collection",
+        img: "https://cdn.jsdelivr.net/gh/muhammadhammud001-collab/cdn-gambar@2e3b93970a9ccb49a93b9f1fc77fa9cd24b5f887/lestari/kain-02-art-collection.webp",
+        width: 643,
+        height: 704,
+        alt: "Koleksi kain Art Collection Lestari Interiors Batam",
+      },
+      {
+        id: "kain-03-x7-the-new-muse",
+        title: "X7 The New Muse",
+        img: "https://cdn.jsdelivr.net/gh/muhammadhammud001-collab/cdn-gambar@2e3b93970a9ccb49a93b9f1fc77fa9cd24b5f887/lestari/kain-03-x7-the-new-muse.webp",
+        width: 777,
+        height: 717,
+        alt: "Koleksi kain X7 The New Muse Lestari Interiors Batam",
+      },
+      {
+        id: "kain-04-helsinki-collection",
+        title: "Helsinki Collection",
+        img: "https://cdn.jsdelivr.net/gh/muhammadhammud001-collab/cdn-gambar@2e3b93970a9ccb49a93b9f1fc77fa9cd24b5f887/lestari/kain-04-helsinki-collection.webp",
+        width: 883,
+        height: 627,
+        alt: "Koleksi kain Helsinki Collection Lestari Interiors Batam",
+      },
+      {
+        id: "kain-05-cleopatra",
+        title: "Cleopatra",
+        img: "https://cdn.jsdelivr.net/gh/muhammadhammud001-collab/cdn-gambar@2e3b93970a9ccb49a93b9f1fc77fa9cd24b5f887/lestari/kain-05-cleopatra.webp",
+        width: 663,
+        height: 716,
+        alt: "Koleksi kain Cleopatra Lestari Interiors Batam",
+      },
+      {
+        id: "kain-06-abu-biru-cokelat",
+        title: "Katalog Kain Abu, Biru dan Cokelat",
+        img: "https://cdn.jsdelivr.net/gh/muhammadhammud001-collab/cdn-gambar@2e3b93970a9ccb49a93b9f1fc77fa9cd24b5f887/lestari/kain-06-abu-biru-cokelat.webp",
+        width: 960,
+        height: 806,
+        alt: "Katalog Kain Abu, Biru dan Cokelat koleksi Lestari Interiors Batam",
+      },
+      {
+        id: "kain-07-eloise-collection",
+        title: "Eloise Collection",
+        img: "https://cdn.jsdelivr.net/gh/muhammadhammud001-collab/cdn-gambar@2e3b93970a9ccb49a93b9f1fc77fa9cd24b5f887/lestari/kain-07-eloise-collection.webp",
+        width: 729,
+        height: 794,
+        alt: "Koleksi kain Eloise Collection Lestari Interiors Batam",
+      },
+      {
+        id: "kain-08-ivory-blackout",
+        title: "Ivory Blackout",
+        img: "https://cdn.jsdelivr.net/gh/muhammadhammud001-collab/cdn-gambar@2e3b93970a9ccb49a93b9f1fc77fa9cd24b5f887/lestari/kain-08-ivory-blackout.webp",
+        width: 700,
+        height: 768,
+        alt: "Koleksi kain Ivory Blackout Lestari Interiors Batam",
+      },
+      {
+        id: "kain-09-catherina",
+        title: "Catherina",
+        img: "https://cdn.jsdelivr.net/gh/muhammadhammud001-collab/cdn-gambar@2e3b93970a9ccb49a93b9f1fc77fa9cd24b5f887/lestari/kain-09-catherina-warna.webp",
+        width: 796,
+        height: 845,
+        alt: "Koleksi kain Catherina Lestari Interiors Batam",
+      },
+      {
+        id: "kain-10-fortuna",
+        title: "Fortuna",
+        img: "https://cdn.jsdelivr.net/gh/muhammadhammud001-collab/cdn-gambar@2e3b93970a9ccb49a93b9f1fc77fa9cd24b5f887/lestari/kain-10-fortuna.webp",
+        width: 672,
+        height: 704,
+        alt: "Koleksi kain Fortuna Lestari Interiors Batam",
+      },
+    ],
   },
 
   /* 10 Foto Galeri Hasil Pemasangan (Hanya dipakai di halaman Galeri /projects) */
@@ -607,5 +688,12 @@ window.LESTARI_DATA = {
 window.buildCatalogWhatsAppUrl = function (modelName) {
   const num = window.LESTARI_DATA.brand.whatsappNumber;
   const text = `Halo Lestari Interiors, saya tertarik dengan ${modelName}. Boleh minta informasi harga dan konsultasi survei gratis? Lokasi saya di Batam.`;
+  return `https://wa.me/${num}?text=${encodeURIComponent(text)}`;
+};
+
+/* Helper: Buat URL WhatsApp Tanya Harga per koleksi katalog kain */
+window.buildFabricWhatsAppUrl = function (collectionName) {
+  const num = window.LESTARI_DATA.brand.whatsappNumber;
+  const text = `Halo Kak Lestari Interiors, saya tertarik dengan koleksi kain ${collectionName}. Boleh tahu detail pilihan kain dan harganya?`;
   return `https://wa.me/${num}?text=${encodeURIComponent(text)}`;
 };
